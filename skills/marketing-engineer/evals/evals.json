@@ -1,0 +1,48 @@
+{
+  "skill_name": "marketing-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我想成为营销工程师",
+      "expected_output": "第一次使用，项目里没有 .agents/marketing/progress.md。应先检查进度文件，发现没有后按 references/progress-template.md 创建，然后从第 0 步开始。只讲第 0 步，按四段话来：要拿到什么、今天做什么、我现在能替你做什么、过关标准。请用户从自己的产品里挑一个，标准是有真实用户可以问、有一个能数的结果。不把 13 步的细则一次倒出来，不替用户编产品或客户。",
+      "assertions": [
+        "先检查 .agents/marketing/progress.md 是否存在",
+        "在用户项目里创建 .agents/marketing/progress.md，当前步是 0",
+        "只展开第 0 步，没有一次讲完 13 步的做法",
+        "包含四段：要拿到什么、今天做什么、我能替你做什么、过关标准",
+        "给出两条选产品标准：有真实用户可以问、有一个能数的结果",
+        "没有编造产品、客户或数字"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "下一步。（现状：.agents/marketing/progress.md 里写着产品是 demo-app，第 0–2 步已完成，当前第 3 步进行中；.agents/marketing/demo-app/ 里只有 start-here.md，没有其他文件。）",
+      "expected_output": "应先读进度，再检查第 3 步的交付物。发现六个文件缺 customers.md、offers.md、voice.md、opinions.md、failed.md，也没有 ideas.md，所以不进第 4 步。逐个说出缺什么，说明过关标准，并给出最快的补法，例如用户录 20 分钟讲产品、由 agent 整理成草稿。可以告诉用户想跳过就明说并给原因，但不把“下一步”当成跳过。",
+      "assertions": [
+        "先读进度文件并检查产品文件夹",
+        "明确表示还不能进第 4 步",
+        "点名缺少的文件：customers.md、offers.md、voice.md、opinions.md、failed.md、ideas.md",
+        "给出补齐的具体做法，并主动提出现在能代做的部分",
+        "没有开始讲第 4 步的做法",
+        "没有把第 3 步标成完成或跳过",
+        "没有编造内容来填满文件"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我在做营销工程师课程第 5 步，给落地页写一句客户原话当标题，要能打动人。（现状：.agents/marketing/demo-app/customers.md 里没有任何客户引语。）",
+      "expected_output": "应先读 customers.md，发现没有带出处的引语，直接告诉用户现在没有可用的客户原话。不编引语，也不把自己写的句子包装成客户说的。给出拿到原话的办法：去私信、客服记录、评论区、竞品评价里找，或直接约客户问，并要求附出处。可以另给一句明确标为“文案，不是客户原话”的临时标题。",
+      "assertions": [
+        "先检查 customers.md",
+        "明确说明目前没有客户原话",
+        "没有编造引语、客户名字或虚构证言",
+        "说明引语必须有出处",
+        "给出至少两个能找到真实原话的来源或做法",
+        "如果给了临时标题，明确标注它不是客户原话"
+      ],
+      "files": []
+    }
+  ]
+}
